@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <iostream.h>
 #include <conio.h>
 #include <stdlib.h>
 
@@ -6,18 +6,18 @@ void main() {
     int req[20], visited[20], n, head, i, j, min, dist, pos, total = 0;
     clrscr();
 
-    printf("Enter number of disk requests: ");
-    scanf("%d", &n);
-    printf("Enter request sequence: ");
+    cout << "Enter number of disk requests: ";
+    cin >> n;
+    cout << "Enter request sequence: ";
     for (i = 0; i < n; i++) {
-        scanf("%d", &req[i]);
+        cin >> req[i];
         visited[i] = 0;
     }
 
-    printf("Enter initial head position: ");
-    scanf("%d", &head);
+    cout << "Enter initial head position: ";
+    cin >> head;
 
-    printf("\nHead Movement: %d", head);
+    cout << "\nHead Movement: " << head;
     for (i = 0; i < n; i++) {
         min = 9999;
         pos = -1;
@@ -33,9 +33,9 @@ void main() {
         visited[pos] = 1;
         total += min;
         head = req[pos];
-        printf(" -> %d", head);
+        cout << " -> " << head;
     }
 
-    printf("\n\nTotal Head Movement = %d", total);
+    cout << "\n\nTotal Head Movement = " << total;
     getch();
 }

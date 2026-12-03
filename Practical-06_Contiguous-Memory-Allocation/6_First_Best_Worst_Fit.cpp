@@ -1,27 +1,27 @@
-#include <stdio.h>
+#include <iostream.h>
 #include <conio.h>
 
 void main() {
     int b[10], p[10], used[10], nb, np, i, j, idx, ch;
     clrscr();
 
-    printf("Enter number of memory blocks: ");
-    scanf("%d", &nb);
-    printf("Enter size of each block: ");
+    cout << "Enter number of memory blocks: ";
+    cin >> nb;
+    cout << "Enter size of each block: ";
     for (i = 0; i < nb; i++) {
-        scanf("%d", &b[i]);
+        cin >> b[i];
         used[i] = 0;
     }
 
-    printf("Enter number of processes: ");
-    scanf("%d", &np);
-    printf("Enter size of each process: ");
-    for (i = 0; i < np; i++) scanf("%d", &p[i]);
+    cout << "Enter number of processes: ";
+    cin >> np;
+    cout << "Enter size of each process: ";
+    for (i = 0; i < np; i++) cin >> p[i];
 
-    printf("\n1. First Fit\n2. Best Fit\n3. Worst Fit\nEnter choice: ");
-    scanf("%d", &ch);
+    cout << "\n1. First Fit\n2. Best Fit\n3. Worst Fit\nEnter choice: ";
+    cin >> ch;
 
-    printf("\nProcess\tSize\tBlock\tFragment\n");
+    cout << "\nProcess\tSize\tBlock\tFragment\n";
     for (i = 0; i < np; i++) {
         idx = -1;
         for (j = 0; j < nb; j++) {
@@ -38,9 +38,10 @@ void main() {
         }
         if (idx != -1) {
             used[idx] = 1;
-            printf("P%d\t%d\tB%d\t%d\n", i + 1, p[i], idx + 1, b[idx] - p[i]);
+            cout << "P" << i + 1 << "\t" << p[i] << "\tB" << idx + 1
+                 << "\t" << (b[idx] - p[i]) << "\n";
         } else {
-            printf("P%d\t%d\tNot Allocated\n", i + 1, p[i]);
+            cout << "P" << i + 1 << "\t" << p[i] << "\tNot Allocated\n";
         }
     }
     getch();

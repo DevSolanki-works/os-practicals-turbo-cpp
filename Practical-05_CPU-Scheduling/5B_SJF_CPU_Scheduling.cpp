@@ -1,44 +1,58 @@
-#include <stdio.h>
+#include <iostream.h>
 #include <conio.h>
+#include <iomanip.h>
 
 void main() {
-    int n, i, j, temp, p[20], bt[20], wt[20], tat[20];
+    int n, i, j, p[20], at[20], bt[20], ct[20], wt[20], tat[20], done[20];
+    int completed = 0, time = 0, idx, min_bt;
     float avg_wt = 0, avg_tat = 0;
     clrscr();
 
-    printf("Enter number of processes: ");
-    scanf("%d", &n);
+    cout << "Enter number of processes: ";
+    cin >> n;
 
     for (i = 0; i < n; i++) {
         p[i] = i + 1;
-        printf("Enter Burst Time for P%d: ", p[i]);
-        scanf("%d", &bt[i]);
+        done[i] = 0;
+        cout << "Enter Arrival Time and Burst Time for P" << p[i] << ": ";
+        cin >> at[i] >> bt[i];
     }
 
-    /* Sort by Burst Time */
-    for (i = 0; i < n - 1; i++) {
-        for (j = i + 1; j < n; j++) {
-            if (bt[i] > bt[j]) {
-                temp = bt[i]; bt[i] = bt[j]; bt[j] = temp;
-                temp = p[i];  p[i] = p[j];   p[j] = temp;
+    while (completed < n) {
+        idx = -1;
+        min_bt = 9999;
+        for (i = 0; i < n; i++) {
+            if (!done[i] && at[i] <= time) {
+                if (bt[i] < min_bt) {
+                    min_bt = bt[i];
+                    idx = i;
+                } else if (bt[i] == min_bt && idx != -1 && at[i] < at[idx]) {
+                    idx = i;
+                }
             }
+        }
+        if (idx == -1) {
+            time++;
+        } else {
+            time += bt[idx];
+            ct[idx] = time;
+            tat[idx] = ct[idx] - at[idx];
+            wt[idx] = tat[idx] - bt[idx];
+            avg_wt += wt[idx];
+            avg_tat += tat[idx];
+            done[idx] = 1;
+            completed++;
         }
     }
 
-    wt[0] = 0;
-    for (i = 1; i < n; i++) {
-        wt[i] = wt[i - 1] + bt[i - 1];
-    }
-
-    printf("\nProcess\tBT\tWT\tTAT\n");
+    cout << "\nProcess\tAT\tBT\tCT\tTAT\tWT\n";
     for (i = 0; i < n; i++) {
-        tat[i] = bt[i] + wt[i];
-        avg_wt += wt[i];
-        avg_tat += tat[i];
-        printf("P%d\t%d\t%d\t%d\n", p[i], bt[i], wt[i], tat[i]);
+        cout << "P" << p[i] << "\t" << at[i] << "\t" << bt[i]
+             << "\t" << ct[i] << "\t" << tat[i] << "\t" << wt[i] << "\n";
     }
 
-    printf("\nAverage WT = %.2f", avg_wt / n);
-    printf("\nAverage TAT = %.2f", avg_tat / n);
+    cout << setiosflags(ios::fixed) << setprecision(2);
+    cout << "\nAverage WT = " << avg_wt / n;
+    cout << "\nAverage TAT = " << avg_tat / n;
     getch();
 }

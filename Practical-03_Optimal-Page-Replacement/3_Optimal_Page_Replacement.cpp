@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <iostream.h>
 #include <conio.h>
 
 void main() {
@@ -6,13 +6,13 @@ void main() {
     int n, nf, i, j, k, found, faults = 0, pos, farthest, next;
     clrscr();
 
-    printf("Enter number of pages: ");
-    scanf("%d", &n);
-    printf("Enter page reference string: ");
-    for (i = 0; i < n; i++) scanf("%d", &pages[i]);
+    cout << "Enter number of pages: ";
+    cin >> n;
+    cout << "Enter page reference string: ";
+    for (i = 0; i < n; i++) cin >> pages[i];
 
-    printf("Enter number of frames: ");
-    scanf("%d", &nf);
+    cout << "Enter number of frames: ";
+    cin >> nf;
     for (i = 0; i < nf; i++) frames[i] = -1;
 
     for (i = 0; i < n; i++) {
@@ -52,9 +52,9 @@ void main() {
             frames[pos] = pages[i];
             faults++;
         }
-        printf("\nPage %d -> ", pages[i]);
-        for (j = 0; j < nf; j++) printf("%d ", frames[j]);
+        cout << "\nPage " << pages[i] << " -> ";
+        for (j = 0; j < nf; j++) cout << frames[j] << " ";
     }
-    printf("\n\nTotal Page Faults = %d", faults);
+    cout << "\n\nTotal Page Faults = " << faults;
     getch();
 }

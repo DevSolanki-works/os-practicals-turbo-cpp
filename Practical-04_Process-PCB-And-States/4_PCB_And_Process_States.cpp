@@ -1,38 +1,50 @@
-#include <stdio.h>
+#include <iostream.h>
 #include <conio.h>
 #include <string.h>
 
 struct PCB {
     int pid;
+    int at;
     int burst;
     char state[15];
 };
 
 void main() {
-    struct PCB p[10];
-    int n, i;
+    PCB p[10], temp;
+    int n, i, j;
     clrscr();
 
-    printf("Enter number of processes: ");
-    scanf("%d", &n);
+    cout << "Enter number of processes: ";
+    cin >> n;
 
     for (i = 0; i < n; i++) {
         p[i].pid = i + 1;
-        printf("Enter burst time for P%d: ", p[i].pid);
-        scanf("%d", &p[i].burst);
+        cout << "Enter Arrival Time and Burst Time for P" << p[i].pid << ": ";
+        cin >> p[i].at >> p[i].burst;
         strcpy(p[i].state, "NEW");
     }
 
-    printf("\n--- Process Lifecycle Simulation ---\n");
+    /* Sort processes by Arrival Time */
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            if (p[i].at > p[j].at) {
+                temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+            }
+        }
+    }
+
+    cout << "\n--- Process Lifecycle Simulation ---\n";
     for (i = 0; i < n; i++) {
         strcpy(p[i].state, "READY");
-        printf("P%d -> %s\n", p[i].pid, p[i].state);
+        cout << "P" << p[i].pid << " (AT: " << p[i].at << ") -> " << p[i].state << "\n";
 
         strcpy(p[i].state, "RUNNING");
-        printf("P%d -> %s (Burst: %d)\n", p[i].pid, p[i].state, p[i].burst);
+        cout << "P" << p[i].pid << " -> " << p[i].state << " (Burst: " << p[i].burst << ")\n";
 
         strcpy(p[i].state, "TERMINATED");
-        printf("P%d -> %s\n\n", p[i].pid, p[i].state);
+        cout << "P" << p[i].pid << " -> " << p[i].state << "\n\n";
     }
     getch();
 }
