@@ -1,6 +1,5 @@
 #include <iostream.h>
 #include <conio.h>
-#include <iomanip.h>
 
 void main() {
     int n, i, j, temp, p[20], at[20], bt[20], ct[20], wt[20], tat[20], time = 0;
@@ -16,7 +15,6 @@ void main() {
         cin >> at[i] >> bt[i];
     }
 
-    /* Sort by Arrival Time */
     for (i = 0; i < n - 1; i++) {
         for (j = i + 1; j < n; j++) {
             if (at[i] > at[j]) {
@@ -45,7 +43,6 @@ void main() {
              << "\t" << ct[i] << "\t" << tat[i] << "\t" << wt[i] << "\n";
     }
 
-    cout << setiosflags(ios::fixed) << setprecision(2);
     cout << "\nAverage WT = " << avg_wt / n;
     cout << "\nAverage TAT = " << avg_tat / n;
     getch();

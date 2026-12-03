@@ -1,6 +1,5 @@
 #include <iostream.h>
 #include <conio.h>
-#include <iomanip.h>
 
 void main() {
     int n, i, j, p[20], at[20], bt[20], ct[20], wt[20], tat[20], done[20];
@@ -51,7 +50,6 @@ void main() {
              << "\t" << ct[i] << "\t" << tat[i] << "\t" << wt[i] << "\n";
     }
 
-    cout << setiosflags(ios::fixed) << setprecision(2);
     cout << "\nAverage WT = " << avg_wt / n;
     cout << "\nAverage TAT = " << avg_tat / n;
     getch();
